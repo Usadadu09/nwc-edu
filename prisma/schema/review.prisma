@@ -1,0 +1,25 @@
+// Review and Testimonial Management
+model Review {
+  id          String     @id @default(cuid())
+  reviewType  ReviewType @default(STUDENT)
+  name        String
+  message     String
+  image       String?
+  rating      Int?
+  url         String?
+  publishedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  createdBy   String?
+  updatedBy   String?
+
+  // Optional associations to scope reviews
+  countryId     String?
+  country       Country?     @relation("ReviewCountry", fields: [countryId], references: [id])
+  destinationId String?
+  destination   Destination? @relation("ReviewDestination", fields: [destinationId], references: [id])
+
+  countries    ReviewCountry[]
+  destinations ReviewDestination[]
+  universities ReviewUniversity[]
+}

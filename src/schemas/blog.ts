@@ -1,0 +1,17 @@
+import { z } from "zod";
+
+export const blogSchema = z.object({
+  title: z.string().min(1, "Title is required").max(200),
+  slug: z.string().min(1, "Slug is required").max(200),
+  excerpt: z.string().max(500).optional().nullable(),
+  content: z.string().optional().nullable(),
+  image: z.string().url().optional().nullable(),
+  author: z.string().max(100).optional().nullable(),
+  publishedAt: z.string().optional().nullable(),
+  isFeatured: z.boolean().optional(),
+  destinationId: z.string().min(1, "Destination is required"),
+  countryIds: z.array(z.string()).default([]),
+  metaTitle: z.string().max(200).optional().nullable(),
+  metaDescription: z.string().max(500).optional().nullable(),
+  metaKeywords: z.string().max(500).optional().nullable(),
+});

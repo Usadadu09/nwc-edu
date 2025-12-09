@@ -1,0 +1,201 @@
+// Junction/Relation Tables for Many-to-Many Relationships
+
+// ===== University Relations =====
+model UniversityCountry {
+  id           String     @id @default(cuid())
+  universityId String
+  countryId    String
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  country      Country    @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, countryId])
+}
+
+// ===== Course Relations =====
+model CourseCountry {
+  id        String  @id @default(cuid())
+  courseId  String
+  countryId String
+  course    Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  country   Country @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, countryId])
+}
+
+// ===== Scholarship Relations =====
+model ScholarshipCountry {
+  id            String      @id @default(cuid())
+  scholarshipId String
+  countryId     String
+  scholarship   Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+  country       Country     @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([scholarshipId, countryId])
+}
+
+// ===== Event Relations =====
+model EventCountry {
+  id        String  @id @default(cuid())
+  eventId   String
+  countryId String
+  event     Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  country   Country @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, countryId])
+}
+
+// ===== Blog Relations =====
+model BlogCountry {
+  id        String  @id @default(cuid())
+  blogId    String
+  countryId String
+  blog      Blog    @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  country   Country @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([blogId, countryId])
+}
+
+model BlogUniversity {
+  id           String     @id @default(cuid())
+  blogId       String
+  universityId String
+  blog         Blog       @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([blogId, universityId])
+}
+
+model BlogCourse {
+  id       String @id @default(cuid())
+  blogId   String
+  courseId String
+  blog     Blog   @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([blogId, courseId])
+}
+
+// ===== FAQ Relations =====
+model FAQCountry {
+  id        String  @id @default(cuid())
+  faqId     String
+  countryId String
+  faq       FAQ     @relation(fields: [faqId], references: [id], onDelete: Cascade)
+  country   Country @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([faqId, countryId])
+}
+
+model FAQDestination {
+  id            String      @id @default(cuid())
+  faqId         String
+  destinationId String
+  faq           FAQ         @relation(fields: [faqId], references: [id], onDelete: Cascade)
+  destination   Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+
+  @@unique([faqId, destinationId])
+}
+
+model FAQUniversity {
+  id           String     @id @default(cuid())
+  faqId        String
+  universityId String
+  faq          FAQ        @relation(fields: [faqId], references: [id], onDelete: Cascade)
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([faqId, universityId])
+}
+
+// ===== Review Relations =====
+model ReviewCountry {
+  id        String  @id @default(cuid())
+  reviewId  String
+  countryId String
+  review    Review  @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  country   Country @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([reviewId, countryId])
+}
+
+model ReviewDestination {
+  id            String      @id @default(cuid())
+  reviewId      String
+  destinationId String
+  review        Review      @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  destination   Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+
+  @@unique([reviewId, destinationId])
+}
+
+model ReviewUniversity {
+  id           String     @id @default(cuid())
+  reviewId     String
+  universityId String
+  review       Review     @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([reviewId, universityId])
+}
+
+// ===== Global Office Relations =====
+model GlobalOfficeCountry {
+  id             String       @id @default(cuid())
+  globalOfficeId String
+  countryId      String
+  globalOffice   GlobalOffice @relation(fields: [globalOfficeId], references: [id], onDelete: Cascade)
+  country        Country      @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([globalOfficeId, countryId])
+}
+
+// ===== Destination Relations =====
+model DestinationCountry {
+  id            String      @id @default(cuid())
+  destinationId String
+  countryId     String
+  destination   Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  country       Country     @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([destinationId, countryId])
+}
+
+// ===== Representative Video Relations =====
+model RepresentativeVideoCountry {
+  id                    String              @id @default(cuid())
+  representativeVideoId String
+  countryId             String
+  representativeVideo   RepresentativeVideo @relation(fields: [representativeVideoId], references: [id], onDelete: Cascade)
+  country               Country             @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([representativeVideoId, countryId])
+}
+
+model RepresentativeVideoDestination {
+  id                    String              @id @default(cuid())
+  representativeVideoId String
+  destinationId         String
+  representativeVideo   RepresentativeVideo @relation(fields: [representativeVideoId], references: [id], onDelete: Cascade)
+  destination           Destination         @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+
+  @@unique([representativeVideoId, destinationId])
+}
+
+model RepresentativeVideoUniversity {
+  id                    String              @id @default(cuid())
+  representativeVideoId String
+  universityId          String
+  representativeVideo   RepresentativeVideo @relation(fields: [representativeVideoId], references: [id], onDelete: Cascade)
+  university            University          @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([representativeVideoId, universityId])
+}
+
+model RepresentativeVideoEvent {
+  id                    String              @id @default(cuid())
+  representativeVideoId String
+  eventId               String
+  representativeVideo   RepresentativeVideo @relation(fields: [representativeVideoId], references: [id], onDelete: Cascade)
+  event                 Event               @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([representativeVideoId, eventId])
+}

@@ -1,0 +1,15 @@
+// Representative Video Testimonials
+model RepresentativeVideo {
+  id        String   @id @default(cuid())
+  title     String
+  url       String
+  thumbnail String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Associations
+  countries    RepresentativeVideoCountry[]
+  destinations RepresentativeVideoDestination[]
+  universities RepresentativeVideoUniversity[]
+  events       RepresentativeVideoEvent[]
+}

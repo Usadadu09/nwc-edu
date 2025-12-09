@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum ProviderType {
+  UNIVERSITY
+  GOVERNMENT
+  PRIVATE
+  EMBASSY
+}
+
+enum EventType {
+  EXPO
+  WEBINAR
+  ADMISSION_DAY
+  OPEN_DAY
+  SEMINAR
+  WORKSHOP
+}
+
+enum IntakeMonth {
+  JANUARY
+  MAY
+  SEPTEMBER
+}
+
+enum ReviewType {
+  GMB
+  STUDENT
+  OTHER
+}
